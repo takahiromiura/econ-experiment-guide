@@ -2,4 +2,21 @@
 title: "実施"
 ---
 
-準備中。
+経済実験の実施にあたって、プラットフォームの仕組みや実務上の判断をまとめています。
+
+## オンライン実験プラットフォーム
+
+- [Prolific の全体像と仕組み](prolific/index.qmd)
+  - 基本の流れ
+    - [事前準備](prolific/prep.qmd)
+    - [Study 設定と公開](prolific/setup-launch.qmd)
+    - [承認とボーナス支払い](prolific/post-study.qmd)
+  - 会計と精算
+    - [予算と大学会計](prolific/accounting.qmd)
+  - 設計パターン
+    - [マッチングとクォータ](prolific/matching-quota.qmd)
+    - [理解テスト](prolific/comprehension-check.qmd)
+  - トラブル対応・付録
+    - [未返却枠と例外対応](prolific/troubleshooting.qmd)
+    - [サポート窓口](prolific/support.qmd)
+    - [同意文テンプレート](prolific/consent-template.qmd)

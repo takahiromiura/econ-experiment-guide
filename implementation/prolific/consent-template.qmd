@@ -1,0 +1,145 @@
+---
+title: "同意文テンプレート"
+---
+
+::: {record="2026-11-26-prolific-ethics-consent"}
+Prolific の同意要件と GDPR に沿って作成した、オンライン経済実験用の同意文（Consent Form）の英文テンプレートです。
+設計上の判断理由は「[Study 設定と公開](setup-launch.qmd#consent-basics)」および「[マッチングとクォータ（属性データの注意点）](matching-quota.qmd#demographics-filters)」を参照してください。
+:::
+
+利用する際は、角括弧 `[...]` の箇所をご自身の実験に合わせて書き換えてください。
+
+| プレースホルダー | 書き換える内容 |
+|---|---|
+| `[Researcher Name(s)]` / `[University Name(s)]` | 実験実施者の氏名と所属機関名 |
+| `[five]` years | 所属機関の倫理審査で定めた生データの保管年数 |
+| `[Japan’s Personal Information Protection Act]` | 準拠する個人情報保護法制（日本の大学ならそのまま利用可） |
+| `[$2.00]` | 固定の参加費（実験システムの変数で埋め込んでも可） |
+| `[ or failing the comprehension test]` | 理解テストを設けない実験では削除 |
+| `[researcher@example.ac.jp]` | 同意撤回・データ削除を受け付ける連絡先メールアドレス |
+
+::: {.panel-tabset}
+
+## 表示イメージ
+
+### Consent Form
+
+- This experiment is conducted as part of an academic study by `[Researcher Name(s)]` of `[University Name(s)]`.
+- The purpose of this experiment is to investigate decision-making behaviors and tendencies to deepen academic understanding.
+
+#### Prohibited Actions
+
+- Do not discuss the details of this experiment with friends or acquaintances who may participate in the future.
+- Do not share any information about the experiment on social media or other platforms.
+- During the experiment, please focus on your experimental tasks and avoid engaging in other activities.
+
+#### Data Collection
+
+- Decisions made and responses given during the experiment
+- Demographic information
+- Prolific ID (for participant management)
+
+#### Use of Data
+
+- The collected data will be used solely for academic research and educational purposes.
+- Anonymized data may be used in academic papers, conference presentations, and online repositories for educational purposes and for other researchers to use.
+- Published data will not include any personally identifiable information, including Prolific IDs.
+
+#### Data Storage and Retention
+
+- The collected data will be stored in an encrypted format on a secure university server.
+- The data will be retained for `[five]` years after the completion of the study and will then be securely deleted.
+- Publicly available data will not be subject to deletion.
+
+#### Withdrawal of Consent and Data Deletion
+
+- You may request to have your provided data deleted even after participating in the experiment.
+- If you wish to request data deletion, please contact us at the email address below (or via Prolific messaging).
+
+#### Data Anonymity
+
+- The Prolific ID will only be used for managing experimental data and processing payments.
+- Research data will be anonymized, and personally identifiable information (e.g., Prolific ID) will be removed from the research dataset.
+
+#### Legal Framework
+
+- The data collected in this experiment will be properly managed in accordance with `[Japan’s Personal Information Protection Act]` and Prolific’s privacy policy.
+
+#### Participation in the Experiment
+
+- You will receive a detailed explanation of the experiment before it begins.
+- If you do not agree with any aspect of the study, you are free to decline participation at any time.
+- If you complete the entire experiment, you will receive a participation fee (`[$2.00]`).
+- If you fail to complete the experiment for any reason that is attributable to you (such as voluntarily withdrawing`[ or failing the comprehension test]`), you will not receive any compensation.
+- If the interruption is caused by server or system issues on our side, we will compensate. Otherwise, we cannot guarantee compensation.
+
+#### Contact
+
+- `[Researcher Name]`, `[University Name]`: `[researcher@example.ac.jp]`
+
+---
+
+If you understand and agree to the above terms, please click the **"I Consent"** button below to proceed.
+
+## Markdown（コピー用）
+
+```markdown
+# Consent Form
+
+- This experiment is conducted as part of an academic study by [Researcher Name(s)] of [University Name(s)].
+- The purpose of this experiment is to investigate decision-making behaviors and tendencies to deepen academic understanding.
+
+## Prohibited Actions
+
+- Do not discuss the details of this experiment with friends or acquaintances who may participate in the future.
+- Do not share any information about the experiment on social media or other platforms.
+- During the experiment, please focus on your experimental tasks and avoid engaging in other activities.
+
+## Data Collection
+
+- Decisions made and responses given during the experiment
+- Demographic information
+- Prolific ID (for participant management)
+
+## Use of Data
+
+- The collected data will be used solely for academic research and educational purposes.
+- Anonymized data may be used in academic papers, conference presentations, and online repositories for educational purposes and for other researchers to use.
+- Published data will not include any personally identifiable information, including Prolific IDs.
+
+## Data Storage and Retention
+
+- The collected data will be stored in an encrypted format on a secure university server.
+- The data will be retained for [five] years after the completion of the study and will then be securely deleted.
+- Publicly available data will not be subject to deletion.
+
+## Withdrawal of Consent and Data Deletion
+
+- You may request to have your provided data deleted even after participating in the experiment.
+- If you wish to request data deletion, please contact us at the email address below (or via Prolific messaging).
+
+## Data Anonymity
+
+- The Prolific ID will only be used for managing experimental data and processing payments.
+- Research data will be anonymized, and personally identifiable information (e.g., Prolific ID) will be removed from the research dataset.
+
+## Legal Framework
+
+- The data collected in this experiment will be properly managed in accordance with [Japan’s Personal Information Protection Act] and Prolific’s privacy policy.
+
+## Participation in the Experiment
+
+- You will receive a detailed explanation of the experiment before it begins.
+- If you do not agree with any aspect of the study, you are free to decline participation at any time.
+- If you complete the entire experiment, you will receive a participation fee ([$2.00]).
+- If you fail to complete the experiment for any reason that is attributable to you (such as voluntarily withdrawing[ or failing the comprehension test]), you will not receive any compensation.
+- If the interruption is caused by server or system issues on our side, we will compensate. Otherwise, we cannot guarantee compensation.
+
+## Contact
+
+- [Researcher Name], [University Name]: [researcher@example.ac.jp]
+
+If you understand and agree to the above terms, please click the **"I Consent"** button below to proceed.
+```
+
+:::

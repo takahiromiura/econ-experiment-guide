@@ -1,0 +1,362 @@
+/*-- scss:defaults --*/
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+$font-family-sans-serif: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", Meiryo, sans-serif;
+$font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+$body-color: #2b303a;
+$body-bg: #ffffff;
+$headings-color: #1a202c;
+$primary: #2563eb;
+$link-color: #1d4ed8;
+$link-hover-color: #1e40af;
+
+$font-size-base: 1.02rem;
+$line-height-base: 1.85;
+$headings-font-weight: 700;
+$headings-line-height: 1.4;
+
+$navbar-bg: #1e293b;
+$navbar-fg: #f8fafc;
+
+/*-- scss:rules --*/
+
+/* Mermaid 図の線・文字の視認性と中央寄せを確保する（zephyr の白線対策） */
+:root {
+  --mermaid-edge-color: #475569;
+  --mermaid-node-fg-color: #334155;
+  --mermaid-label-fg-color: #1e293b;
+}
+
+svg.mermaid-js {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+svg.mermaid-js .flowchart-link,
+svg.mermaid-js .edgePath .path {
+  stroke: #475569 !important;
+  stroke-width: 1.5px;
+}
+
+svg.mermaid-js marker path,
+svg.mermaid-js .arrowheadPath {
+  fill: #475569 !important;
+  stroke: #475569 !important;
+}
+
+body {
+  letter-spacing: 0.03em;
+  font-feature-settings: "palt" 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 本文の段落・リストの余白 */
+main.content p {
+  margin-bottom: 1.3rem;
+}
+
+main.content ul,
+main.content ol {
+  margin-bottom: 1.3rem;
+  padding-left: 1.6rem;
+}
+
+main.content li {
+  margin-bottom: 0.45rem;
+}
+
+main.content li > ul,
+main.content li > ol {
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+/* 見出しの階層と区切り */
+#title-block-header.quarto-title-block {
+  margin-bottom: 2rem;
+}
+
+#title-block-header .title {
+  font-size: 1.85rem;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+main.content h2 {
+  font-size: 1.4rem;
+  margin-top: 2.8rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e2e8f0;
+  letter-spacing: 0.02em;
+}
+
+main.content h3 {
+  font-size: 1.18rem;
+  margin-top: 2.1rem;
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+main.content h4 {
+  font-size: 1.05rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+/* 強調テキスト */
+main.content strong {
+  font-weight: 700;
+  color: #111827;
+}
+
+/* インラインコード */
+code:not(.sourceCode) {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.88em;
+  letter-spacing: 0;
+}
+
+/* コールアウト */
+.callout {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 6px;
+}
+
+.callout.callout-style-default > div.callout-header,
+.callout.callout-style-default > div.callout-header[aria-expanded="false"],
+.callout.callout-style-default > div.callout-header[aria-expanded="true"] {
+  font-size: 0.98rem;
+  padding: 0.55rem 1.15rem;
+}
+
+.callout.callout-style-default:not(.no-icon) div.callout-icon-container {
+  padding-right: 0.5rem;
+}
+
+.callout.callout-style-default .callout-icon::before,
+.callout.callout-style-default .callout-toggle::before {
+  width: 1rem;
+  height: 1rem;
+  background-size: 1rem 1rem;
+}
+
+.callout.callout-style-default .callout-body {
+  font-size: 0.97rem;
+  line-height: 1.8;
+  padding: 0.35rem 1.15rem 0.45rem;
+}
+
+.callout.callout-style-simple {
+  padding: 0.65rem 1.15rem;
+}
+
+.callout.callout-style-simple .callout-body {
+  font-size: 0.96rem;
+}
+
+.callout .callout-title-container {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.callout .callout-body-container p:last-child,
+main.content .callout .callout-body-container ul:last-child,
+main.content .callout .callout-body-container ol:last-child {
+  margin-bottom: 0.25rem;
+}
+
+/* ブロック数式が狭い画面幅からはみ出さないようにする */
+.math.display {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* スクリーンショット・図 */
+figure.quarto-float img,
+.quarto-figure img {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+figcaption.quarto-float-caption-bottom,
+.quarto-figure .figure-caption {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+}
+
+/* 前後ページナビゲーション */
+.page-navigation {
+  border-top: 1px solid #e2e8f0;
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+}
+
+.nav-page .nav-page-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ランディングページ */
+.landing-wrap {
+  max-width: 880px;
+  margin: 0.5rem auto 2.5rem;
+}
+
+.landing-hero {
+  padding: 1.5rem 0 2rem;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 2.2rem;
+}
+
+.landing-hero h1,
+.landing-hero .landing-title {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #1a202c;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.guide-card .anchorjs-link {
+  display: none !important;
+}
+
+.landing-hero p {
+  color: #475569;
+  font-size: 1.03rem;
+  line-height: 1.85;
+  margin-bottom: 1.25rem;
+}
+
+a.landing-cta {
+  display: inline-block;
+  background-color: #1e293b;
+  color: #ffffff !important;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+a.landing-cta:hover {
+  background-color: #2563eb;
+  color: #ffffff !important;
+}
+
+.landing-wrap > h2 {
+  border-bottom: none;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guide-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem 1.35rem;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.guide-card h3 {
+  font-size: 1.1rem;
+  margin-top: 0 !important;
+  margin-bottom: 0.6rem !important;
+  color: #0f172a;
+}
+
+.guide-card p {
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: #475569;
+  margin-bottom: 0.9rem !important;
+}
+
+.guide-card .guide-links p {
+  font-size: 0.9rem;
+  margin-bottom: 0 !important;
+  padding-top: 0.65rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.guide-card .guide-links a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.guide-card .guide-links a:hover {
+  text-decoration: underline;
+}
+
+/* 表 */
+main.content table {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+main.content th,
+main.content td {
+  padding: 0.65rem 0.85rem;
+}
+
+/* サイドバー・目次（TOC） */
+.sidebar,
+#TOC {
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.sidebar-item-text {
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
+}
+
+#TOC .nav-link {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.9rem;
+}
+
+/* ナビゲーションバー */
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.navbar .nav-link {
+  letter-spacing: 0.02em;
+}

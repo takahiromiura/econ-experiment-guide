@@ -6,18 +6,46 @@ project:
 
 website:
   title: "経済実験の進め方"
+  page-navigation: true
   navbar:
     left:
       - href: index.qmd
         text: ホーム
-      - href: design/index.qmd
-        text: 設計
-      - href: implementation/index.qmd
-        text: 実施
-      - href: analysis/index.qmd
-        text: 分析
-      - href: sample.qmd
-        text: 見本
+      - href: implementation/prolific/index.qmd
+        text: Prolific での実施
+  sidebar:
+    - id: prolific
+      title: "Prolific での実施"
+      style: "docked"
+      contents:
+        - href: implementation/prolific/index.qmd
+          text: 全体像と仕組み
+        - section: "基本の流れ"
+          contents:
+            - href: implementation/prolific/prep.qmd
+              text: 事前準備
+            - href: implementation/prolific/setup-launch.qmd
+              text: Study 設定と公開
+            - href: implementation/prolific/post-study.qmd
+              text: 承認とボーナス支払い
+        - section: "会計と精算"
+          contents:
+            - href: implementation/prolific/accounting.qmd
+              text: 予算と大学会計
+        - section: "設計パターン"
+          contents:
+            - href: implementation/prolific/matching-quota.qmd
+              text: マッチングとクォータ
+            - href: implementation/prolific/comprehension-check.qmd
+              text: 理解テスト
+        - section: "トラブル対応・付録"
+          contents:
+            - href: implementation/prolific/troubleshooting.qmd
+              text: 未返却枠と例外対応
+            - href: implementation/prolific/support.qmd
+              text: サポート窓口
+            - href: implementation/prolific/consent-template.qmd
+              text: 同意文テンプレート
 
 lang: ja
 bibliography: references.bib
@@ -30,5 +58,11 @@ filters:
 
 format:
   html:
-    theme: cosmo
+    theme:
+      - zephyr
+      - styles.scss
     toc: true
+    toc-depth: 3
+    smooth-scroll: true
+    grid:
+      body-width: 820px

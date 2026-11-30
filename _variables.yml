@@ -2,3 +2,16 @@
 sample:
   value: "(見本の値) 12.3"
   checked: "2026-11-17"
+
+prolific:
+  fee_academic: "1/3（約 33.3%）"
+  min_topup_usd: "$0.51"
+  min_topup_gbp: "£0.51"
+  min_hourly_usd: "$8"
+  min_hourly_gbp: "£6"
+  recommended_hourly_usd: "$12"
+  auto_approve_days: "21 日"
+  refund_card_days: "5〜10 営業日"
+  rep_sample_min: "300 人"
+  max_quota_strata: "120"
+  checked: "2026-11-26"

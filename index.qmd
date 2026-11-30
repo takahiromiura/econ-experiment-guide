@@ -1,18 +1,65 @@
 ---
-title: "経済実験の進め方"
+pagetitle: "経済実験の進め方"
+page-layout: full
 toc: false
+page-navigation: false
 ---
 
-経済実験の設計・実施・分析について、実際に実験をして分かったことをまとめるサイトである。
+::: {.landing-wrap}
 
-教科書にある説明は繰り返さず、文献を案内する。ここに書くのは次の 3 つである。
+::: {.landing-hero}
+```{=html}
+<div class="landing-title" role="heading" aria-level="1">経済実験の進め方</div>
+```
 
-- 実験の前に何を決めなければならないか
-- やってみて初めて分かったこと
-- 複数の選択肢から何を選び、何が決め手になったか
+経済実験を計画・実施するときの手順や、実務で迷いやすい判断・注意点をまとめたガイドです。  
+公式ヘルプだけでは分かりにくい運用の流れや、日本の大学会計・複数人実験での工夫などを整理しています。
 
-::: {.callout-note}
-## 準備中
+[Prolific ガイドを最初から読む →](implementation/prolific/index.qmd){.landing-cta}
+:::
 
-このサイトは準備中である。[見本](sample.qmd)は表示を確かめるためのページで、内容は仮のものである。
+## Prolific でのオンライン実験
+
+オンライン研究プラットフォーム Prolific を使った参加者募集・報酬支払い・精算の実務ガイドです（全 10 ページ）。
+
+::: {.guide-grid}
+
+::: {.guide-card}
+### 基本の流れ
+アカウントの初期設定、前払いデポジット、Study 設定・パイロット・本番公開、完了後の承認とボーナス支払いまでの一連の手順です。
+
+::: {.guide-links}
+[全体像と仕組み](implementation/prolific/index.qmd) · [事前準備](implementation/prolific/prep.qmd) · [Study 設定と公開](implementation/prolific/setup-launch.qmd) · [承認とボーナス支払い](implementation/prolific/post-study.qmd)
+:::
+:::
+
+::: {.guide-card}
+### 予算と大学会計
+完全前払い制でのクレジットカード立て替え精算、1 セントの端数ズレを踏まえた 2 段階入金、領収書の内訳と余剰残高の返金手続きを扱います。
+
+::: {.guide-links}
+[予算と大学会計 →](implementation/prolific/accounting.qmd)
+:::
+:::
+
+::: {.guide-card}
+### 設計パターン
+複数人組のマッチング方式（リアルタイムと事後の比較）、役割・学歴ごとの Study 分割とクォータ設定、理解テストを無報酬脱落にする規約と調整例です。
+
+::: {.guide-links}
+[マッチングとクォータ](implementation/prolific/matching-quota.qmd) · [理解テスト](implementation/prolific/comprehension-check.qmd)
+:::
+:::
+
+::: {.guide-card}
+### トラブル対応・付録
+理解テスト不合格者の未返却枠の回収、例外的な提出（`NO CODE`・`Timed-out`）への対処、サポート窓口の対応速度、コピーして使える同意文です。
+
+::: {.guide-links}
+[未返却枠と例外対応](implementation/prolific/troubleshooting.qmd) · [サポート窓口](implementation/prolific/support.qmd) · [同意文テンプレート](implementation/prolific/consent-template.qmd)
+:::
+:::
+
+:::
+
 :::
