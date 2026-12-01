@@ -14,8 +14,9 @@ title: "実施"
   - 会計と精算
     - [予算と大学会計](prolific/accounting.qmd)
   - 設計パターン
-    - [マッチングとクォータ](prolific/matching-quota.qmd)
-    - [理解テスト](prolific/comprehension-check.qmd)
+    - [複数人マッチングと複数 Study 運用](prolific/matching-split.qmd)
+    - [クォータと属性データ](prolific/quota-demographics.qmd)
+    - [理解度テスト](prolific/comprehension-check.qmd)
   - トラブル対応・付録
     - [未返却枠と例外対応](prolific/troubleshooting.qmd)
     - [サポート窓口](prolific/support.qmd)

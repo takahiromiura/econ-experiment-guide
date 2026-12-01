@@ -3,8 +3,8 @@ title: "同意文テンプレート"
 ---
 
 ::: {record="2026-11-26-prolific-ethics-consent"}
-Prolific の同意要件と GDPR に沿って作成した、オンライン経済実験用の同意文（Consent Form）の英文テンプレートです。
-設計上の判断理由は「[Study 設定と公開](setup-launch.qmd#consent-basics)」および「[マッチングとクォータ（属性データの注意点）](matching-quota.qmd#demographics-filters)」を参照してください。
+Prolific の同意要件（[Getting consent](https://researcher-help.prolific.com/en/articles/445265-getting-consent)）と GDPR に沿って作成した、オンライン経済実験用の同意文（Consent Form）の英文テンプレートです。
+設計上の判断理由は「[Study 設定と公開](setup-launch.qmd#consent-basics)」および「[クォータと属性データ（属性データの注意点）](quota-demographics.qmd#demographics-filters)」を参照してください。
 :::
 
 利用する際は、角括弧 `[...]` の箇所をご自身の実験に合わせて書き換えてください。
@@ -14,8 +14,8 @@ Prolific の同意要件と GDPR に沿って作成した、オンライン経�
 | `[Researcher Name(s)]` / `[University Name(s)]` | 実験実施者の氏名と所属機関名 |
 | `[five]` years | 所属機関の倫理審査で定めた生データの保管年数 |
 | `[Japan’s Personal Information Protection Act]` | 準拠する個人情報保護法制（日本の大学ならそのまま利用可） |
-| `[$2.00]` | 固定の参加費（実験システムの変数で埋め込んでも可） |
-| `[ or failing the comprehension test]` | 理解テストを設けない実験では削除 |
+| `[$2.00]` | 固定の参加費（実験ツールの変数で埋め込んでも可） |
+| `[ or failing the comprehension test]` | 理解度テストを設けない実験では削除 |
 | `[researcher@example.ac.jp]` | 同意撤回・データ削除を受け付ける連絡先メールアドレス |
 
 ::: {.panel-tabset}

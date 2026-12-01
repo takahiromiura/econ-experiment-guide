@@ -11,7 +11,7 @@ title: "Study 設定と公開"
 4. 通しテストとパイロット実験
 5. 本番公開と時間帯の選び方
 
-複数人マッチング、複数条件・役割の分割、クォータ設定は「[マッチングとクォータ](matching-quota.qmd)」を、理解テストで不合格者を外す設計は「[理解テスト](comprehension-check.qmd)」をあわせて確認してください。
+複数人マッチングや複数 Study への分割は「[複数人マッチングと複数 Study 運用](matching-split.qmd)」、クォータや属性データの扱いは「[クォータと属性データ](quota-demographics.qmd)」、理解度テストで不合格者を外す設計は「[理解度テスト](comprehension-check.qmd)」をあわせて確認してください。
 
 ## 1. 対象者フィルターの基本
 
@@ -22,41 +22,65 @@ Prolific では、対象者の絞り込み（スクリーニング）を実験�
 Prolific 上のプロフィール回答と実験内のアンケート回答が食い違っても、それだけを理由に提出を却下してはなりません。
 
 ::: {.callout-note}
-## 事例：米国向け実験の基本フィルター
+## 事例：米国在住者向け実験で設定したフィルター
 
-[米国在住者を対象とした実験では、先行研究にならって「米国居住・米国籍」「英語流暢」「過去の承認率 90〜100%」などを基本フィルターとして設定しました。]{record="2026-11-25-prolific-study-setup-pilot"}
+::: {record="2026-11-25-prolific-study-setup-pilot"}
+米国在住者を対象とした筆者の実験では、先行研究にならって次のフィルターを設定しました。
+
+- **年齢**: 18〜60 歳
+- **居住国・国籍**: 米国居住・米国籍
+- **言語**: 英語流暢（Fluent language = English）
+- **学歴**: 中等教育以上
+- **過去の承認率（Approval rate）**: 90〜100%
+- **属性の事前回答**: 人種（Ethnicity）・性別の事前回答済み（実験内で直接尋ねず、Prolific 側の属性データを使うため）
+:::
 :::
 
 ## 2. 倫理審査と同意画面（Consent Form） {#consent-basics}
 
 倫理審査の責任は研究者の所属機関にあり、Prolific 自体は審査を行いません。
-[大学の倫理審査書類には、「オンライン実験プラットフォームである Prolific を用いて実施する」と記載すれば足ります。]{record="2026-11-26-prolific-ethics-consent"}
 
-参加者に見せる同意画面は外部実験システムの冒頭に置き、同意ボタンやチェックボックスによる意思表示とタイムスタンプを `Prolific ID` とあわせて保存します。
+参加者に見せる同意画面は外部実験ツールの冒頭に置き、同意ボタンやチェックボックスによる意思表示とタイムスタンプを `Prolific ID` とあわせて保存します（公式の同意要件は「[Getting consent](https://researcher-help.prolific.com/en/articles/445265-getting-consent)」を参照）。
 氏名や住所などの個人特定情報（PII）を尋ねてはならず、同意しない参加者には実験を続けさせず枠を返却（`Return`）してもらいます。
 
-Prolific の同意要件（収集データ、用途、保管方法・期間、匿名性、データ公開の有無、同意撤回方法、法的枠組み）と GDPR に沿って文面を作る際は、特に次の 3 点を明確にしておくと後のトラブルを防げます。
+::: {.callout-note}
+## 事例：同意画面で明記した 3 点
 
-- **中断時の補償範囲**: [参加者側の回線不調や停電は確認できないため、「研究者側のサーバー・システム不具合による中断のみ補償する」と明記します。]{record="2026-11-26-prolific-ethics-consent"}
-- **生データと公開データの区別**: [生データは暗号化して一定期間保管後に削除する一方、匿名化済みの公開データは削除対象に含まれないことを明記します。]{record="2026-11-26-prolific-ethics-consent"}
-- **未完了時の扱い**: [参加者都合による未完了（自主離脱など）は無報酬であることを明記します。]{record="2026-11-26-prolific-ethics-consent"}
+::: {record="2026-11-26-prolific-ethics-consent"}
+Prolific の同意要件と GDPR に沿って文面を作る際、筆者の実験ではトラブル防止のため次の 3 点を明記しました。
+
+- **中断時の補償範囲**: 参加者側の回線不調や停電は確認できないため、「研究者側のサーバー・システム不具合による中断のみ補償する」と明記。
+- **生データと公開データの区別**: 生データは暗号化して一定期間保管後に削除する一方、匿名化済みの公開データは削除対象に含まれないことを明記。
+- **未完了時の扱い**: 参加者都合による未完了（自主離脱など）は無報酬であることを明記。
+:::
+:::
 
 コピーして使える英文文面は「[同意文テンプレート](consent-template.qmd)」にまとめています。
 
-[なお、同意画面や最初の説明で文字量を見てそのまま自主離脱（`Return`）する参加者は少なくありません。外部実験システム側の受け入れ枠（セッション定員）を Prolific 募集人数ギリギリで作ると枠が足りなくなりやすいため、サーバー負荷に問題がなければ募集人数の **1.5〜2 倍**ほど多めに用意しておくと安全です。]{record="2026-11-26-prolific-ethics-consent"}
+[なお、同意画面や最初の説明で文字量を見てそのまま自主離脱（`Return`）する参加者は少なくありません。外部実験ツール側の受け入れ枠（セッション定員）を Prolific 募集人数ギリギリで作ると枠が足りなくなりやすいため、サーバー負荷に問題がなければ募集人数の **1.5〜2 倍**ほど多めに用意しておくと安全です。]{record="2026-11-26-prolific-ethics-consent"}
 
 ## 3. 外部 URL・完了コード・報酬と募集文 {#reward-description}
 
 ### 外部 URL と完了コード（Completion paths）
 
 Study に外部実験の URL を登録し、`Recording Prolific IDs` で `URL parameters` を選ぶと、参加者の移動時に `PROLIFIC_PID`・`STUDY_ID`・`SESSION_ID` が自動で付与されます。
-`SESSION_ID` には提出ごとの識別子（一括ボーナス支払い等で使う `Submission ID` に相当）が渡るため、URL から削らず実験システム側でもあわせて保存しておくと後処理がスムーズです。
-なお、oTree と連携する場合は Room URL を指定し、`Prolific ID` のパラメータ名を初期値の `PROLIFIC_PID` から `participant_label` に変更します（具体的な手順は「oTree の登り方」を参照してください）。
+`SESSION_ID` には提出ごとの識別子（一括ボーナス支払い等で使う `Submission ID` に相当）が渡るため、URL から削らず実験ツール側でもあわせて保存しておくと後処理がスムーズです。
+
+::: {.callout-note}
+## 補足：oTree と連携する場合の URL 例
+
+oTree と連携する場合は Room URL を指定し、`Prolific ID` のパラメータ名を初期値の `PROLIFIC_PID` から `participant_label` に変更します。たとえば実験サーバーのドメインが `https://exp.example.com`、ルーム名が `my_room` の場合、Prolific に登録する URL は次の形になります（具体的な設定手順は「oTree の登り方」を参照してください）。
+
+```text
+https://exp.example.com/room/my_room?participant_label={{%PROLIFIC_PID%}}&study_id={{%STUDY_ID%}}&session_id={{%SESSION_ID%}}
+```
+:::
 
 ![外部 URL と URL パラメータ（初期値）の設定](images/data-collection-url.png)
 
 実験の最終画面から Prolific の完了 URL へリダイレクトさせると、Prolific 側に**完了コード**が記録されます。
-[完了コードは設定画面の `Completion paths` で結果ごとに複数作成でき、正常完了コードが送られた提出を自動承認（`Approve and pay`）、理解テスト不合格などを枠返却依頼（`Request a return`）に設定しておくと手動確認の手間を省けます。]{record="2026-11-25-prolific-study-setup-pilot"}
+完了コードの文字列は自動生成されますが、任意の文字列を自分で設定・書き換えることもできます。
+[また、設定画面の `Completion paths` で結果ごとに複数の完了コードを作成でき、正常完了コードが送られた提出を自動承認（`Approve and pay`）、理解度テスト不合格などを枠返却依頼（`Request a return`）に設定しておくと手動確認の手間を省けます。]{record="2026-11-25-prolific-study-setup-pilot"}
 
 ![完了コードの複数経路設定（正常完了の自動承認と、不合格時の返却依頼）](images/completion-paths.png)
 
@@ -74,7 +98,7 @@ Study に外部実験の URL を登録し、`Recording Prolific IDs` で `URL pa
 ::: {.callout-note}
 ## 事例：参加費と想定所要時間
 
-[パイロットで 10〜15 分ほどで終わる見込みがついた実験では、15 分かかっても最低時給を切らない **`$2.00`** に基本参加費を設定し、募集上の想定所要時間は **10 分**（推奨時給 {{< var prolific.recommended_hourly_usd >}} 相当）としました。感覚的な印象ですが、参加費が `$2` を切ると参加者の集まりが鈍くなります。]{record="2026-11-25-prolific-rewards-bonus"}
+[パイロットで 10〜15 分ほどで終わる見込みがついた実験では、15 分かかっても最低時給を切らない **`$2.00`** に基本参加費を設定し、募集上の想定所要時間は **10 分**（推奨時給 {{< var prolific.recommended_hourly_usd >}} 相当）としました。]{record="2026-11-25-prolific-rewards-bonus"}
 :::
 
 ![想定所要時間・基本参加費の設定と手数料込み総額の内訳](images/reward-cost.png)
@@ -82,7 +106,7 @@ Study に外部実験の URL を登録し、`Recording Prolific IDs` で `URL pa
 ### 募集文の書き方
 
 Prolific の募集一覧では固定の参加費と想定時間だけが目立ち、ボーナス見込み額は一覧に表示されません。
-[パイロット実験でも、募集文に `"unexpected issues may occur"` のような不安を煽る表現を入れると参加者に敬遠される恐れがあるため、本番と同じ文面にする方が無難です。]{record="2026-11-25-discord-notes"}
+[パイロット実験でも、募集文は本番と同じ文面にしておくのが無難です。]{record="2026-11-25-discord-notes"}
 
 ::: {.callout-note collapse="true"}
 ## 事例：募集タイトルと説明文
@@ -90,41 +114,36 @@ Prolific の募集一覧では固定の参加費と想定時間だけが目立�
 [募集説明文（Study description）にはボーナスの具体的な金額は書かず、`**bonus**` だけ太字にして目立たせました。]{record="2026-11-25-prolific-rewards-bonus"}
 
 ::: {record="2026-11-25-prolific-rewards-bonus"}
-```text
-name: "A study about decision making"
+**募集タイトル（Name）**
 
-description: |-
-    Thank you for your interest in this study.
+> A study about decision making
 
-    In this study, we will ask you about your economic preferences.
+**募集説明文（Study description）**
 
-    The study will take approximately 10 minutes to complete.
-
-    No special equipment or resources are needed.
-
-    In addition to the base participation reward, you may also receive a **bonus** depending on your responses.
-```
+> Thank you for your interest in this study.
+>
+> In this study, we will ask you about your economic preferences.
+>
+> The study will take approximately 10 minutes to complete.
+>
+> No special equipment or resources are needed.
+>
+> In addition to the base participation reward, you may also receive a **bonus** depending on your responses.
 :::
 :::
 
 ## 4. 公開前の通しテストとパイロット実験 {#pilot}
 
-Prolific のプレビュー機能は募集画面の見え方を確認するだけで、外部実験システムとの連携までは検証できません。
-[URL パラメータの受け渡しと最後のリダイレクト動作は、公開前に実験システム側のデモ機能で通しテストを行ってください。]{record="2026-11-25-prolific-study-setup-pilot"}
+Prolific のプレビュー機能は募集画面の見え方を確認するだけで、外部実験ツールとの連携までは検証できません。
+[URL パラメータの受け渡しと最後のリダイレクト動作は、公開前に実験ツール側のデモ機能で通しテストを行ってください。]{record="2026-11-25-prolific-study-setup-pilot"}
 
-そのうえで、少人数のパイロット実験を公開します（公式ヘルプの目安は 5〜10 人）。
+そのうえで、少人数のパイロット実験を公開します（Prolific 公式ヘルプでも 5〜10 人規模での実施が推奨されています）。
 パイロットで確認しておきたい項目は次の 4 点です。
 
-- [実験システムがエラーなく最後まで動くか。]{record="2026-11-25-prolific-study-setup-pilot"}
+- [実験ツールがエラーなく最後まで動くか。]{record="2026-11-25-prolific-study-setup-pilot"}
 - [参加者が集まるペース。]{record="2026-11-25-prolific-study-setup-pilot"}
-- [実際の所要時間（および理解テストを設ける場合は通過率）。]{record="2026-11-25-prolific-study-setup-pilot"}
+- [実際の所要時間（および理解度テストを設ける場合は通過率）。]{record="2026-11-25-prolific-study-setup-pilot"}
 - [選択が極端に片方へ偏っていないか（報酬パラメータの設定ミスがないか）。]{record="2026-11-25-prolific-study-setup-pilot"}
-
-::: {.callout-note}
-## 事例：パイロットの実施方法
-
-[パイロットは本番とは別の Study として公開し、データは本番分析に含めませんでした。「パイロットである」とは告げずに本番と同じ手順で実施するため、deception（嘘）にならないよう実際にグループを組んで報酬を計算できる人数（各役割 10 人ずつ）を集めました。]{record="2026-11-25-prolific-study-setup-pilot"}
-:::
 
 ## 5. 本番公開と時間帯の選び方 {#launch}
 
@@ -144,7 +163,7 @@ Prolific の**予約公開機能（Schedule Publish）**を使えば、時差の
 
 | 項目 | 確認すること |
 |---|---|
-| 同意画面と枠数 | 補償範囲・データ保管を明記し、外部システム側の枠を募集人数の 1.5〜2 倍用意する |
+| 同意画面と枠数 | 補償範囲・データ保管を明記し、外部ツール側の枠を募集人数の 1.5〜2 倍用意する |
 | 報酬と想定時間 | ボーナス抜きで最低時給以上にし、パイロットで測った時間をもとに設定する（公開後変更不可） |
 | 動作確認 | デモ機能で通しテストを行い、パイロットでエラー・ペース・所要時間・選択の偏りを確認する |
 | 公開時刻 | 対象国のアクティブ時間帯に合わせて予約公開する |

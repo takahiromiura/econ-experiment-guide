@@ -174,6 +174,16 @@ main.content .callout .callout-body-container ol:last-child {
   margin-bottom: 0.25rem;
 }
 
+/* コラム（callout-tip）：落ち着いたティール系に調整 */
+.callout.callout-style-default.callout-tip {
+  border-left-color: #0f766e !important;
+}
+
+.callout.callout-style-default.callout-tip > div.callout-header {
+  background-color: #f0fdfa !important;
+  color: #134e4a;
+}
+
 /* ブロック数式が狭い画面幅からはみ出さないようにする */
 .math.display {
   display: block;
@@ -241,6 +251,7 @@ figcaption.quarto-float-caption-bottom,
   font-size: 1.03rem;
   line-height: 1.85;
   margin-bottom: 1.25rem;
+  word-break: auto-phrase;
 }
 
 a.landing-cta {
@@ -302,6 +313,7 @@ a.landing-cta:hover {
   line-height: 1.75;
   color: #475569;
   margin-bottom: 0.9rem !important;
+  word-break: auto-phrase;
 }
 
 .guide-card .guide-links p {
@@ -314,6 +326,7 @@ a.landing-cta:hover {
 .guide-card .guide-links a {
   text-decoration: none;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .guide-card .guide-links a:hover {

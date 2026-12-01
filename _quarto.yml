@@ -34,10 +34,12 @@ website:
               text: 予算と大学会計
         - section: "設計パターン"
           contents:
-            - href: implementation/prolific/matching-quota.qmd
-              text: マッチングとクォータ
+            - href: implementation/prolific/matching-split.qmd
+              text: 複数人マッチングと複数 Study 運用
+            - href: implementation/prolific/quota-demographics.qmd
+              text: クォータと属性データ
             - href: implementation/prolific/comprehension-check.qmd
-              text: 理解テスト
+              text: 理解度テスト
         - section: "トラブル対応・付録"
           contents:
             - href: implementation/prolific/troubleshooting.qmd

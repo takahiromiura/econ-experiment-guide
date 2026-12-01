@@ -20,13 +20,13 @@ page-navigation: false
 
 ## Prolific でのオンライン実験
 
-オンライン研究プラットフォーム Prolific を使った参加者募集・報酬支払い・精算の実務ガイドです（全 10 ページ）。
+オンライン研究プラットフォーム Prolific を使った参加者募集・報酬支払い・精算の実務ガイドです。
 
 ::: {.guide-grid}
 
 ::: {.guide-card}
 ### 基本の流れ
-アカウントの初期設定、前払いデポジット、Study 設定・パイロット・本番公開、完了後の承認とボーナス支払いまでの一連の手順です。
+アカウント設定から前払い入金、Study の設定・パイロット・公開、終了後の承認とボーナス支払いまでを順を追って解説します。
 
 ::: {.guide-links}
 [全体像と仕組み](implementation/prolific/index.qmd) · [事前準備](implementation/prolific/prep.qmd) · [Study 設定と公開](implementation/prolific/setup-launch.qmd) · [承認とボーナス支払い](implementation/prolific/post-study.qmd)
@@ -35,7 +35,7 @@ page-navigation: false
 
 ::: {.guide-card}
 ### 予算と大学会計
-完全前払い制でのクレジットカード立て替え精算、1 セントの端数ズレを踏まえた 2 段階入金、領収書の内訳と余剰残高の返金手続きを扱います。
+完全前払い制での立て替え精算、1 セントの端数ズレを踏まえた 2 段階入金、領収書の確認と余剰残高の返金手続きを扱います。
 
 ::: {.guide-links}
 [予算と大学会計 →](implementation/prolific/accounting.qmd)
@@ -44,16 +44,16 @@ page-navigation: false
 
 ::: {.guide-card}
 ### 設計パターン
-複数人組のマッチング方式（リアルタイムと事後の比較）、役割・学歴ごとの Study 分割とクォータ設定、理解テストを無報酬脱落にする規約と調整例です。
+複数人マッチングと複数 Study 運用、クォータと属性データの扱い、理解度テストを無報酬脱落にする規約と調整をまとめます。
 
 ::: {.guide-links}
-[マッチングとクォータ](implementation/prolific/matching-quota.qmd) · [理解テスト](implementation/prolific/comprehension-check.qmd)
+[複数人マッチングと複数 Study 運用](implementation/prolific/matching-split.qmd) · [クォータと属性データ](implementation/prolific/quota-demographics.qmd) · [理解度テスト](implementation/prolific/comprehension-check.qmd)
 :::
 :::
 
 ::: {.guide-card}
 ### トラブル対応・付録
-理解テスト不合格者の未返却枠の回収、例外的な提出（`NO CODE`・`Timed-out`）への対処、サポート窓口の対応速度、コピーして使える同意文です。
+理解度テスト不合格者の未返却枠の回収、例外的な提出への対処、サポート窓口の制約、コピーして使える同意文を収録しています。
 
 ::: {.guide-links}
 [未返却枠と例外対応](implementation/prolific/troubleshooting.qmd) · [サポート窓口](implementation/prolific/support.qmd) · [同意文テンプレート](implementation/prolific/consent-template.qmd)
