@@ -5,10 +5,10 @@ title: "Study 設定と公開"
 事前準備が済んだら、Study を作成してパイロット実験を行い、本番を公開します。
 このページでは、1 人・1 条件の基本的な実験を前提に次の 5 段階を説明します。
 
-1. 対象者フィルターの設定
-2. 倫理審査と同意画面（Consent Form）の用意
-3. 外部 URL・完了コード・報酬と募集文の設定
-4. 通しテストとパイロット実験
+1. 対象者フィルターの基本
+2. 倫理審査と同意画面（Consent Form）
+3. 外部 URL・完了コード・報酬と募集文
+4. 公開前の通しテストとパイロット実験
 5. 本番公開と時間帯の選び方
 
 複数人マッチングや複数 Study への分割は「[複数人マッチングと複数 Study 運用](matching-split.qmd)」、クォータや属性データの扱いは「[クォータと属性データ](quota-demographics.qmd)」、理解度テストで不合格者を外す設計は「[理解度テスト](comprehension-check.qmd)」をあわせて確認してください。
@@ -42,6 +42,7 @@ Prolific 上のプロフィール回答と実験内のアンケート回答が�
 
 参加者に見せる同意画面は外部実験ツールの冒頭に置き、同意ボタンやチェックボックスによる意思表示とタイムスタンプを `Prolific ID` とあわせて保存します（公式の同意要件は「[Getting consent](https://researcher-help.prolific.com/en/articles/445265-getting-consent)」を参照）。
 氏名や住所などの個人特定情報（PII）を尋ねてはならず、同意しない参加者には実験を続けさせず枠を返却（`Return`）してもらいます。
+コピーして使える英文文面は「[同意文テンプレート](consent-template.qmd)」にまとめています。
 
 ::: {.callout-note}
 ## 事例：同意画面で明記した 3 点
@@ -55,16 +56,17 @@ Prolific の同意要件と GDPR に沿って文面を作る際、筆者の実�
 :::
 :::
 
-コピーして使える英文文面は「[同意文テンプレート](consent-template.qmd)」にまとめています。
-
-[なお、同意画面や最初の説明で文字量を見てそのまま自主離脱（`Return`）する参加者は少なくありません。外部実験ツール側の受け入れ枠（セッション定員）を Prolific 募集人数ギリギリで作ると枠が足りなくなりやすいため、サーバー負荷に問題がなければ募集人数の **1.5〜2 倍**ほど多めに用意しておくと安全です。]{record="2026-11-26-prolific-ethics-consent"}
-
 ## 3. 外部 URL・完了コード・報酬と募集文 {#reward-description}
 
 ### 外部 URL と完了コード（Completion paths）
 
 Study に外部実験の URL を登録し、`Recording Prolific IDs` で `URL parameters` を選ぶと、参加者の移動時に `PROLIFIC_PID`・`STUDY_ID`・`SESSION_ID` が自動で付与されます。
 `SESSION_ID` には提出ごとの識別子（一括ボーナス支払い等で使う `Submission ID` に相当）が渡るため、URL から削らず実験ツール側でもあわせて保存しておくと後処理がスムーズです。
+あわせて、最終画面のリダイレクト前にタブを閉じられて完了コードが届かない（`NO CODE`）ケースに備え、**外部実験ツール側でも `Prolific ID` から各参加者の進行状況や完了状態をたどれるように記録しておく**必要があります。
+
+[また、同意画面や最初の説明で文字量を見てそのまま自主離脱（`Return`）する参加者は少なくありません。外部実験ツール側の受け入れ枠（セッション定員）を Prolific 募集人数ギリギリで作ると枠が足りなくなりやすいため、サーバー負荷に問題がなければ募集人数の **1.5〜2 倍**ほど多めに用意しておくと安全です。]{record="2026-11-26-prolific-ethics-consent"}
+
+![外部 URL と URL パラメータ（初期値）の設定](images/data-collection-url.png)
 
 ::: {.callout-note}
 ## 補足：oTree と連携する場合の URL 例
@@ -75,8 +77,6 @@ oTree と連携する場合は Room URL を指定し、`Prolific ID` のパラ�
 https://exp.example.com/room/my_room?participant_label={{%PROLIFIC_PID%}}&study_id={{%STUDY_ID%}}&session_id={{%SESSION_ID%}}
 ```
 :::
-
-![外部 URL と URL パラメータ（初期値）の設定](images/data-collection-url.png)
 
 実験の最終画面から Prolific の完了 URL へリダイレクトさせると、Prolific 側に**完了コード**が記録されます。
 完了コードの文字列は自動生成されますが、任意の文字列を自分で設定・書き換えることもできます。
@@ -89,6 +89,8 @@ https://exp.example.com/room/my_room?participant_label={{%PROLIFIC_PID%}}&study_
 固定の参加費（基本報酬）は、ボーナスを含めずに Prolific の最低時給（{{< var prolific.min_hourly_usd >}} / {{< var prolific.min_hourly_gbp >}}、推奨時給 {{< var prolific.recommended_hourly_usd >}}）以上にする必要があります。
 実際の時給は所要時間の中央値から算出され、最低時給を下回ると追加支払い（Adjustment）を求められます。
 
+![想定所要時間・基本参加費の設定と手数料込み総額の内訳](images/reward-cost.png)
+
 ::: {.callout-warning}
 ## 公開後の想定所要時間は変更不可
 
@@ -100,8 +102,6 @@ https://exp.example.com/room/my_room?participant_label={{%PROLIFIC_PID%}}&study_
 
 [パイロットで 10〜15 分ほどで終わる見込みがついた実験では、15 分かかっても最低時給を切らない **`$2.00`** に基本参加費を設定し、募集上の想定所要時間は **10 分**（推奨時給 {{< var prolific.recommended_hourly_usd >}} 相当）としました。]{record="2026-11-25-prolific-rewards-bonus"}
 :::
-
-![想定所要時間・基本参加費の設定と手数料込み総額の内訳](images/reward-cost.png)
 
 ### 募集文の書き方
 
@@ -153,7 +153,7 @@ Prolific の**予約公開機能（Schedule Publish）**を使えば、時差の
 ::: {.callout-note}
 ## 事例：米国向け実験の公開時間帯
 
-- [日本時間の深夜 2〜3 時（米国東海岸の昼〜午後、西海岸の午前）に予約公開したところ、翌朝には枠が埋まって完了していました。複数 Study を並べる際は 15〜30 分おきに順繰りに公開しました。]{record="2026-11-26-prolific-active-study"}
+- [日本時間の深夜 2〜3 時（米国東海岸の昼〜午後、西海岸の午前）に予約公開したところ、翌朝には枠が埋まって完了していました。]{record="2026-11-26-prolific-active-study"}
 - [一方、日本時間の日曜 20 時（米国側の深夜・早朝）にパイロットを公開した際はまったく集まらず途中で中止し、入室済みだった 2 人にお詫びメッセージを送って承認しました。]{record="2026-11-26-prolific-active-study"}
 :::
 
@@ -163,7 +163,7 @@ Prolific の**予約公開機能（Schedule Publish）**を使えば、時差の
 
 | 項目 | 確認すること |
 |---|---|
-| 同意画面と枠数 | 補償範囲・データ保管を明記し、外部ツール側の枠を募集人数の 1.5〜2 倍用意する |
+| 同意画面と外部設定 | 補償範囲・データ保管を明記し、外部ツール側で `Prolific ID` ごとの進行記録と募集人数の 1.5〜2 倍の枠を用意する |
 | 報酬と想定時間 | ボーナス抜きで最低時給以上にし、パイロットで測った時間をもとに設定する（公開後変更不可） |
 | 動作確認 | デモ機能で通しテストを行い、パイロットでエラー・ペース・所要時間・選択の偏りを確認する |
 | 公開時刻 | 対象国のアクティブ時間帯に合わせて予約公開する |
