@@ -1,0 +1,78 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // 0. Convert "→ ..." list items into clean arrow-marker items without double bullets
+  document.querySelectorAll(".reveal .slides section.slide.level2 li").forEach(function (li) {
+    let firstNode = li.firstChild;
+    if (firstNode && firstNode.nodeType === Node.ELEMENT_NODE && firstNode.tagName === "P") {
+      firstNode = firstNode.firstChild;
+    }
+    if (firstNode && firstNode.nodeType === Node.TEXT_NODE && firstNode.nodeValue.startsWith("→ ")) {
+      firstNode.nodeValue = firstNode.nodeValue.slice(2);
+      li.classList.add("consequence-item");
+    }
+  });
+
+  // 1. Full-width viewport top header band (spans 100vw even on 16:10 / ultrawide fullscreen)
+  const topBand = document.createElement("div");
+  topBand.className = "viewport-title-band";
+  topBand.setAttribute("aria-hidden", "true");
+  const topTitle = document.createElement("div");
+  topTitle.className = "viewport-title-inner";
+  topBand.appendChild(topTitle);
+  document.body.appendChild(topBand);
+
+  // 2. Bottom topic progress bar from data-topic attributes
+  const topics = [];
+  document.querySelectorAll(".reveal .slides section[data-topic]").forEach(function (sec) {
+    const t = sec.getAttribute("data-topic");
+    if (t && !topics.includes(t)) topics.push(t);
+  });
+
+  let bar = null;
+  if (topics.length > 0) {
+    bar = document.createElement("div");
+    bar.className = "topic-progress-bar";
+    bar.setAttribute("aria-hidden", "true");
+    topics.forEach(function (t) {
+      const pill = document.createElement("div");
+      pill.className = "topic-pill";
+      pill.dataset.topic = t;
+      pill.textContent = t;
+      bar.appendChild(pill);
+    });
+    document.body.appendChild(bar);
+  }
+
+  function updateChrome(slide) {
+    const isTitle = !slide || slide.id === "title-slide";
+    document.body.classList.toggle("on-title-slide", isTitle);
+    const isOverview = typeof window.Reveal !== "undefined" && window.Reveal.isOverview();
+    document.body.classList.toggle("in-overview", Boolean(isOverview));
+
+    const h2 = slide ? slide.querySelector(":scope > h2") : null;
+    topTitle.textContent = h2 ? h2.textContent.trim() : "";
+
+    if (bar) {
+      const currentTopic = slide ? slide.getAttribute("data-topic") : null;
+      const currentIdx = topics.indexOf(currentTopic);
+      bar.querySelectorAll(".topic-pill").forEach(function (pill, idx) {
+        pill.classList.toggle("active", idx === currentIdx);
+        pill.classList.toggle("done", currentIdx >= 0 && idx < currentIdx);
+      });
+    }
+  }
+
+  function hookReveal() {
+    if (typeof window.Reveal === "undefined") {
+      setTimeout(hookReveal, 50);
+      return;
+    }
+    window.Reveal.on("ready", function (ev) { updateChrome(ev.currentSlide); });
+    window.Reveal.on("slidechanged", function (ev) { updateChrome(ev.currentSlide); });
+    window.Reveal.on("overviewshown", function () { updateChrome(window.Reveal.getCurrentSlide()); });
+    window.Reveal.on("overviewhidden", function () { updateChrome(window.Reveal.getCurrentSlide()); });
+    updateChrome(window.Reveal.getCurrentSlide());
+  }
+  hookReveal();
+});
+</script>

@@ -105,7 +105,7 @@ https://exp.example.com/room/my_room?participant_label={{%PROLIFIC_PID%}}&study_
 
 ### 募集文の書き方
 
-Prolific の募集一覧では固定の参加費と想定時間だけが目立ち、ボーナス見込み額は一覧に表示されません。
+Prolific にはボーナス見込み額の設定欄がなく、募集一覧には固定の参加費と想定時間のみが表示されます（ボーナスの有無は募集説明文を開かないと分かりません）。
 [パイロット実験でも、募集文は本番と同じ文面にしておくのが無難です。]{record="2026-11-25-discord-notes"}
 
 ::: {.callout-note collapse="true"}

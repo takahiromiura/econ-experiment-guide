@@ -278,6 +278,36 @@ a.landing-cta:hover {
   padding-bottom: 0;
 }
 
+.landing-wrap > h2 ~ h2 {
+  margin-top: 2.5rem;
+  font-size: 1.25rem;
+}
+
+.talks-list ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+.talks-list li {
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.talks-list li a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.talks-list li a:hover {
+  text-decoration: underline;
+}
+
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

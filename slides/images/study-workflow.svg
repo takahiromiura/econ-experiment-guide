@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 150" role="img" aria-label="1 回の実験の全体フロー">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4A5568"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1A365D"/>
+    </marker>
+  </defs>
+  <rect x="14" y="18" width="286" height="114" rx="10" fill="#E8EEF6" stroke="#1A365D" stroke-width="2.2"/>
+  <text x="157" y="66" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="22" font-weight="700" fill="#1A365D">1. 事前準備</text>
+  <text x="157" y="102" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="18" fill="#334155">通貨・入金・母数確認</text>
+
+  <line x1="304" y1="75" x2="351" y2="75" stroke="#1A365D" stroke-width="2.6" marker-end="url(#arrow-navy)"/>
+
+  <rect x="357" y="18" width="286" height="114" rx="10" fill="#E8EEF6" stroke="#1A365D" stroke-width="2.2"/>
+  <text x="500" y="66" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="22" font-weight="700" fill="#1A365D">2. Study 設定と公開</text>
+  <text x="500" y="102" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="18" fill="#334155">同意・パイロット・公開</text>
+
+  <line x1="647" y1="75" x2="694" y2="75" stroke="#1A365D" stroke-width="2.6" marker-end="url(#arrow-navy)"/>
+
+  <rect x="700" y="18" width="286" height="114" rx="10" fill="#E8EEF6" stroke="#1A365D" stroke-width="2.2"/>
+  <text x="843" y="66" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="22" font-weight="700" fill="#1A365D">3. 承認とボーナス支払い</text>
+  <text x="843" y="102" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="18" fill="#334155">承認・一括ボーナス・精算</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 454" role="img" aria-label="参加枠と提出ステータスの遷移">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4A5568"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1A365D"/>
+    </marker>
+  </defs>
+
+  <!-- Row 1: 入室 -->
+  <rect x="280" y="8" width="340" height="56" rx="8" fill="#F1F4F9" stroke="#4A5568" stroke-width="2"/>
+  <text x="450" y="43" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="18" font-weight="700" fill="#1A202C">参加者が入室 (枠が 1 つ埋まる)</text>
+
+  <!-- Row 1 -> Row 2 -->
+  <line x1="450" y1="64" x2="450" y2="96" stroke="#4A5568" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Active -->
+  <rect x="340" y="100" width="220" height="64" rx="8" fill="#E8EEF6" stroke="#1A365D" stroke-width="2.2"/>
+  <text x="450" y="128" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="20" font-weight="700" fill="#1A365D">Active</text>
+  <text x="450" y="152" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="16" fill="#334155">回答中</text>
+
+  <!-- Row 2 -> Row 3 branches (stem + bus + 3 drops) -->
+  <line x1="450" y1="164" x2="450" y2="184" stroke="#4A5568" stroke-width="2.2"/>
+  <line x1="150" y1="184" x2="900" y2="184" stroke="#4A5568" stroke-width="2.2"/>
+
+  <line x1="150" y1="184" x2="150" y2="234" stroke="#4A5568" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="160" y="215" text-anchor="start" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="17" fill="#334155">最大時間を超過</text>
+
+  <line x1="450" y1="184" x2="450" y2="234" stroke="#4A5568" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="460" y="215" text-anchor="start" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="17" fill="#334155">途中でやめる</text>
+
+  <line x1="900" y1="184" x2="900" y2="234" stroke="#1A365D" stroke-width="2.4" marker-end="url(#arrow-navy)"/>
+  <text x="910" y="215" text-anchor="start" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="17" font-weight="700" fill="#1A365D">最後まで提出</text>
+
+  <!-- Row 3: Timed-out / Returned / Awaiting review -->
+  <rect x="30" y="238" width="240" height="72" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="150" y="269" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="20" font-weight="700" fill="#1A202C">Timed-out</text>
+  <text x="150" y="295" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="16" fill="#334155">枠が空く・無報酬</text>
+
+  <rect x="330" y="238" width="240" height="72" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="450" y="269" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="20" font-weight="700" fill="#1A202C">Returned</text>
+  <text x="450" y="295" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="16" fill="#334155">枠が空く・無報酬</text>
+
+  <rect x="770" y="238" width="260" height="72" rx="8" fill="#E8EEF6" stroke="#1A365D" stroke-width="2.2"/>
+  <text x="900" y="269" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="20" font-weight="700" fill="#1A365D">Awaiting review</text>
+  <text x="900" y="295" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="16" fill="#334155">承認待ち (枠は埋まる)</text>
+
+  <!-- Awaiting review -> Returned (wide clear horizontal arrow) -->
+  <line x1="770" y1="274" x2="576" y2="274" stroke="#1A365D" stroke-width="2.5" marker-end="url(#arrow-navy)"/>
+  <text x="673" y="260" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="17" font-weight="700" fill="#1A365D">本人が枠を返却</text>
+
+  <!-- Row 3 -> Row 4 branches from Awaiting review -->
+  <line x1="900" y1="310" x2="900" y2="326" stroke="#4A5568" stroke-width="2.2"/>
+  <line x1="640" y1="326" x2="930" y2="326" stroke="#4A5568" stroke-width="2.2"/>
+
+  <line x1="640" y1="326" x2="640" y2="372" stroke="#1A365D" stroke-width="2.4" marker-end="url(#arrow-navy)"/>
+  <text x="650" y="355" text-anchor="start" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="17" font-weight="700" fill="#1A365D">承認 / 21 日経過</text>
+
+  <line x1="930" y1="326" x2="930" y2="372" stroke="#4A5568" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="940" y="355" text-anchor="start" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="17" fill="#334155">規約違反で却下</text>
+
+  <!-- Row 4: Approved / Rejected -->
+  <rect x="510" y="376" width="260" height="70" rx="8" fill="#1A365D" stroke="#1A365D" stroke-width="2.2"/>
+  <text x="640" y="406" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">Approved</text>
+  <text x="640" y="432" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="16" fill="#E2E8F0">支払い確定・取消不可</text>
+
+  <rect x="810" y="376" width="240" height="70" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="930" y="406" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="20" font-weight="700" fill="#1A202C">Rejected</text>
+  <text x="930" y="432" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', sans-serif" font-size="16" fill="#334155">枠が空く・無報酬</text>
+</svg>

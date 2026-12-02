@@ -1,0 +1,525 @@
+/*-- scss:defaults --*/
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+$font-family-sans-serif: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", Meiryo, sans-serif;
+$font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+$navy: #1A365D;
+$navy-pale: #E8EEF6;
+$table-stripe: #F1F4F9;
+$slate-pale: #F8FAFC;
+$border-color: #CBD5E0;
+$text-dark: #1A202C;
+$text-muted: #64748B;
+
+$body-bg: #FFFFFF;
+$body-color: $text-dark;
+$link-color: #1D4ED8;
+$link-color-hover: #1E40AF;
+$selection-bg: #DBEAFE;
+
+$presentation-font-size-root: 26px;
+$presentation-line-height: 1.46;
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-color: $navy;
+$presentation-heading-font-weight: 700;
+$presentation-heading-line-height: 1.28;
+$presentation-h1-font-size: 1.85em;
+$presentation-h2-font-size: 1.32em;
+$presentation-h3-font-size: 1.05em;
+
+$code-bg: #EDF2F7;
+$code-color: $navy;
+
+/*-- scss:rules --*/
+
+.reveal {
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 表紙スライド（全面濃紺・白文字） */
+#title-slide {
+  text-align: left !important;
+  box-sizing: border-box;
+  padding: 0 96px !important;
+}
+
+#title-slide .title {
+  color: #FFFFFF !important;
+  font-size: 1.72em;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0.45em;
+}
+
+#title-slide .subtitle {
+  color: #E2E8F0 !important;
+  font-size: 1.02em;
+  font-weight: 400;
+  margin-top: 0;
+  margin-bottom: 2.2em;
+}
+
+#title-slide .quarto-title-authors {
+  justify-content: flex-start !important;
+}
+
+#title-slide .quarto-title-author {
+  padding-left: 0 !important;
+}
+
+#title-slide .quarto-title-author-name,
+#title-slide .author,
+#title-slide .date {
+  color: #F1F5F9 !important;
+  font-size: 0.92em;
+  font-weight: 400;
+  margin-top: 0.3em;
+}
+
+/* 全画面でも画面端から端まで広がる固定ヘッダー帯 */
+.viewport-title-band {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100vw;
+  background-color: $navy;
+  color: #FFFFFF;
+  box-sizing: border-box;
+  padding: clamp(14px, 1.8vh, 22px) clamp(36px, 5.2vw, 88px);
+  z-index: 25;
+  pointer-events: none;
+  font-family: $font-family-sans-serif;
+}
+
+.viewport-title-inner {
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.on-title-slide .viewport-title-band,
+body.in-overview .viewport-title-band,
+html.print-pdf .viewport-title-band,
+body.on-title-slide .reveal .slide-number,
+body.on-title-slide .topic-progress-bar,
+body.in-overview .topic-progress-bar {
+  display: none !important;
+}
+
+/* 本編スライド */
+.reveal .slides section.slide.level2 {
+  box-sizing: border-box;
+  width: 100%;
+  height: 720px;
+  padding: 0 64px 48px 64px !important;
+  text-align: left;
+  word-break: auto-phrase;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+/* 通常表示では固定帯にタイトルを出し、スライド内の h2 は上部クリアランス確保用に透明保持 */
+body:not(.in-overview) .reveal:not(.overview) .slides section.slide.level2 > h2 {
+  visibility: hidden;
+  height: 76px;
+  margin: 0 0 18px 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Overview / PDF 印刷時はスライド内の濃紺帯 h2 を表示 */
+body.in-overview .reveal .slides section.slide.level2 > h2,
+html.print-pdf .reveal .slides section.slide.level2 > h2 {
+  visibility: visible;
+  height: auto;
+  margin: 0 -64px 24px -64px !important;
+  padding: 18px 64px !important;
+  background-color: $navy !important;
+  color: #FFFFFF !important;
+  font-size: 1.32em;
+  font-weight: 700;
+  line-height: 1.28;
+  border: none;
+}
+
+/* 本文箇条書き（2 カラム内も含めて統一・子リストは親と同サイズ 1em を厳守） */
+.reveal .slides section.slide.level2 > ul,
+.reveal .slides section.slide.level2 .column > ul {
+  display: block;
+  margin: 0 0 0.4em 0;
+  padding-left: 1.15em;
+  list-style-type: disc;
+}
+
+.reveal .slides section.slide.level2 > ul > li,
+.reveal .slides section.slide.level2 .column > ul > li {
+  margin-bottom: 0.52em;
+  line-height: 1.46;
+  color: $text-dark;
+}
+
+.reveal .slides section.slide.level2 > ul > li::marker,
+.reveal .slides section.slide.level2 .column > ul > li::marker {
+  color: $navy;
+}
+
+.reveal .slides section.slide.level2 li > p {
+  margin: 0;
+}
+
+.reveal .slides section.slide.level2 li > ul {
+  display: block;
+  margin-top: 0.2em;
+  margin-bottom: 0.1em;
+  padding-left: 1.25em;
+  list-style-type: disc;
+  font-size: 1em;
+}
+
+.reveal .slides section.slide.level2 li > ul > li {
+  margin-bottom: 0.22em;
+  line-height: 1.46;
+  color: $text-dark;
+}
+
+.reveal .slides section.slide.level2 li > ul > li::marker {
+  color: #4A5568;
+}
+
+.reveal .slides section.slide.level2 li > ul li > ul {
+  margin-top: 0.16em;
+  padding-left: 1.2em;
+  list-style-type: circle;
+  font-size: 1em;
+}
+
+/* 番号付きリスト（p.27 まとめ手順用） */
+.reveal .slides section.slide.level2 > ol {
+  display: block;
+  margin: 0.2em 0 0.9em 0;
+  padding-left: 1.35em;
+}
+
+.reveal .slides section.slide.level2 > ol > li {
+  margin-bottom: 0.62em;
+  line-height: 1.48;
+  color: $text-dark;
+}
+
+.reveal .slides section.slide.level2 > ol > li::marker {
+  color: $navy;
+  font-weight: 700;
+}
+
+/* p.27 下部の独立案内枠 */
+.summary-footer-box {
+  margin-top: 1.1em;
+  padding: 0.68em 1.05em;
+  background-color: $slate-pale;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font-size: 0.94em;
+  line-height: 1.48;
+  color: $text-dark;
+}
+
+.summary-footer-box p {
+  margin: 0;
+}
+
+/* 仕様から必然的に導かれる帰結の矢印マーカー（二重ドットなし） */
+.reveal .slides section.slide.level2 li.consequence-item {
+  list-style-type: "→  ";
+}
+
+.reveal .slides section.slide.level2 li.consequence-item::marker {
+  color: $navy;
+  font-weight: 700;
+}
+
+/* 2 カラムレイアウト（p.15 など） */
+.reveal .slides section.slide.level2 .columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.reveal .slides section.slide.level2 .column {
+  box-sizing: border-box;
+}
+
+/* 色なしコールアウト風の募集文記載例（p.17） */
+.study-example-box {
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 0.5em 0 0.2em 0;
+  background-color: #FFFFFF;
+}
+
+.study-example-header {
+  background-color: #EDF2F7;
+  border-bottom: 1px solid #CBD5E1;
+  padding: 0.44em 0.95em;
+  font-size: 0.92em;
+  line-height: 1.4;
+  color: #1E293B;
+}
+
+.study-example-header p {
+  margin: 0;
+}
+
+.study-example-header strong {
+  color: #0F172A !important;
+}
+
+.study-example-body {
+  background-color: #FFFFFF;
+  padding: 0.65em 0.95em;
+  font-size: 0.86em;
+  line-height: 1.48;
+  color: $text-dark;
+}
+
+.study-example-body p {
+  margin: 0 0 0.42em 0;
+}
+
+.study-example-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* 強調テキスト */
+.reveal .slides section.slide.level2 strong {
+  color: $navy;
+  font-weight: 700;
+}
+
+/* インラインコード（UI 用語・英語ラベルが途中で改行されないようにする） */
+.reveal code:not(.sourceCode) {
+  font-family: $font-family-sans-serif;
+  background-color: $code-bg;
+  color: $code-color;
+  padding: 0.05em 0.32em;
+  border-radius: 3px;
+  font-size: 0.9em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* 表（濃紺ヘッダー＋交互ストライプ・用語列を内容幅に最適化して 1 行収め） */
+.reveal .slides section.slide.level2 table {
+  margin: 0.45em auto 0.5em auto;
+  width: 96%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+
+.reveal .slides section.slide.level2 table col {
+  width: auto !important;
+}
+
+.reveal .slides section.slide.level2 table th {
+  background-color: $navy;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.48em 0.85em;
+  border: 1px solid $navy;
+  white-space: nowrap;
+}
+
+.reveal .slides section.slide.level2 table td {
+  padding: 0.44em 0.85em;
+  border: 1px solid $border-color;
+  vertical-align: middle;
+  color: $text-dark;
+}
+
+.reveal .slides section.slide.level2 table th:first-child,
+.reveal .slides section.slide.level2 table td:first-child {
+  white-space: nowrap;
+  width: 1%;
+  padding-right: 1.2em;
+}
+
+.reveal .slides section.slide.level2 table tbody tr:nth-child(even) {
+  background-color: $table-stripe;
+}
+
+.reveal .slides section.slide.level2 table tbody tr:nth-child(odd) {
+  background-color: #FFFFFF;
+}
+
+/* 図・スクリーンショット・QR コード（アスペクト比厳守・下部余白約 1.5 行分） */
+.reveal .slides section.slide.level2 p:has(> img),
+.reveal .slides section.slide.level2 figure {
+  text-align: center;
+  margin: 0.2em auto 0 auto;
+}
+
+.reveal .slides section.slide.level2 img.screenshot {
+  display: block;
+  margin: 10px auto 0 auto;
+  width: auto !important;
+  height: auto !important;
+  max-width: 96% !important;
+  max-height: 438px !important;
+  object-fit: contain;
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.reveal .slides section.slide.level2 img.screenshot.screenshot-compact {
+  max-height: 394px !important;
+}
+
+.reveal .slides section.slide.level2 img.screenshot.screenshot-wide {
+  height: 432px !important;
+  width: auto !important;
+  max-height: 432px !important;
+}
+
+.reveal .slides section.slide.level2 img.screenshot.screenshot-side {
+  max-height: 525px !important;
+  max-width: 100% !important;
+  margin: 4px auto 0 auto;
+}
+
+.reveal .slides section.slide.level2 img.diagram {
+  display: block;
+  margin: 8px auto 0 auto;
+  width: auto !important;
+  height: auto !important;
+  max-width: 94% !important;
+  max-height: 220px !important;
+  object-fit: contain;
+  border: none;
+  box-shadow: none;
+}
+
+.reveal .slides section.slide.level2 img.diagram.diagram-large {
+  max-width: 100% !important;
+  max-height: 480px !important;
+  margin: 6px auto 0 auto;
+}
+
+/* p.2 2 カラム大型 QR コード */
+.qr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+  margin-top: 6px;
+}
+
+.qr-card {
+  text-align: center;
+}
+
+.qr-card-title {
+  font-size: 1.0em;
+  font-weight: 700;
+  color: $navy;
+  margin: 0 0 6px 0;
+}
+
+.qr-card-title p {
+  margin: 0;
+}
+
+.reveal .slides section.slide.level2 img.qr-img {
+  display: block;
+  margin: 0 auto !important;
+  width: 376px !important;
+  height: 376px !important;
+  max-width: none !important;
+  max-height: none !important;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+}
+
+.reveal .slides section.slide.level2 .qr-url {
+  text-align: center;
+  font-family: $font-family-monospace;
+  font-size: 0.48em;
+  line-height: 1.3;
+  color: #1D4ED8;
+  margin: 8px 0 0 0;
+  white-space: nowrap;
+}
+
+.reveal .slides section.slide.level2 .qr-url a {
+  color: #1D4ED8;
+  text-decoration: none;
+}
+
+/* 下部トピック進み具合バー */
+.topic-progress-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: min(82vw, 1020px);
+  display: flex;
+  gap: 5px;
+  z-index: 25;
+  pointer-events: none;
+  font-family: $font-family-sans-serif;
+}
+
+.topic-progress-bar .topic-pill {
+  flex: 1 1 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 22px;
+  height: 22px;
+  border-radius: 3px;
+  background-color: #EDF2F7;
+  color: #718096;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+}
+
+.topic-progress-bar .topic-pill.done {
+  background-color: #DCE5F2;
+  color: #4A5568;
+}
+
+.topic-progress-bar .topic-pill.active {
+  background-color: $navy;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* スライド番号（右下・控えめ） */
+.reveal .slide-number {
+  right: 26px !important;
+  bottom: 13px !important;
+  font-family: $font-family-sans-serif !important;
+  font-size: 15px !important;
+  color: $text-muted !important;
+  background-color: transparent !important;
+}
+
+.reveal .slide-menu-button {
+  bottom: 10px !important;
+  left: 12px !important;
+}

@@ -62,4 +62,10 @@ page-navigation: false
 
 :::
 
+## 発表資料
+
+::: {.talks-list}
+- **2026-12-04** · [Prolific によるオンライン実験：実施上の注意点](slides/abee2026-prolific.qmd)（第20回行動経済学会 若手ワークショップ「オンライン実験の実践」）
+:::
+
 :::

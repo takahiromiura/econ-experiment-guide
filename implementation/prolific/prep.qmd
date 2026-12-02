@@ -13,7 +13,7 @@ title: "事前準備"
 
 ## 1. アカウント登録とワークスペース設定 {#workspace-currency}
 
-[Prolific（[prolific.com](https://www.prolific.com/) / ログインポータル [app.prolific.com](https://app.prolific.com/)）には参加者用と研究者用のアカウントがあります。登録画面で種別を選ぶ際は、必ず研究者用（Run research）を選んでください。]{record="2026-11-18-prolific-workspace"}
+[Prolific（[prolific.com](https://www.prolific.com/) / ログインポータル [app.prolific.com](https://app.prolific.com/)）には参加者用と研究者用のアカウントがあります。登録画面で種別を選ぶ際は、必ず研究者用を選んでください。]{record="2026-11-18-prolific-workspace"}
 学術・非営利向けのプラットフォーム手数料である {{< var prolific.fee_academic >}} を適用するには、大学など所属機関のメールアドレスでの登録が必要です。
 
 [新規ワークスペースの初期通貨は GBP（ポンド）であり、]{record="2026-11-18-prolific-workspace"}[参加者が受け取る通貨も居住国ではなくこのワークスペース通貨で決まります。]{record="2026-11-26-prolific-verification-notes"}
