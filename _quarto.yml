@@ -1,8 +1,11 @@
 project:
   type: website
-  # 本文は .qmd だけを変換する。records/・CLAUDE.md などの .md はサイトに出さない
+  # 本文は .qmd だけを変換する。records/・CLAUDE.md などの .md や未公開セクションはサイトに出さない
   render:
     - "*.qmd"
+    - "!design/**"
+    - "!analysis/**"
+    - "!implementation/index.qmd"
 
 website:
   title: "経済実験の進め方"

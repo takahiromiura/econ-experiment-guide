@@ -58,7 +58,7 @@ Prolific の同意要件と GDPR に沿って文面を作る際、筆者の実�
 
 ## 3. 外部 URL・完了コード・報酬と募集文 {#reward-description}
 
-### 外部 URL と完了コード（Completion paths）
+### 外部 URL と ID の受け渡し
 
 Study に外部実験の URL を登録し、`Recording Prolific IDs` で `URL parameters` を選ぶと、参加者の移動時に `PROLIFIC_PID`・`STUDY_ID`・`SESSION_ID` が自動で付与されます。
 `SESSION_ID` には提出ごとの識別子（一括ボーナス支払い等で使う `Submission ID` に相当）が渡るため、URL から削らず実験ツール側でもあわせて保存しておくと後処理がスムーズです。
@@ -74,9 +74,11 @@ Study に外部実験の URL を登録し、`Recording Prolific IDs` で `URL pa
 oTree と連携する場合は Room URL を指定し、`Prolific ID` のパラメータ名を初期値の `PROLIFIC_PID` から `participant_label` に変更します。たとえば実験サーバーのドメインが `https://exp.example.com`、ルーム名が `my_room` の場合、Prolific に登録する URL は次の形になります（具体的な設定手順は「oTree の登り方」を参照してください）。
 
 ```text
-https://exp.example.com/room/my_room?participant_label={{%PROLIFIC_PID%}}&study_id={{%STUDY_ID%}}&session_id={{%SESSION_ID%}}
+https://exp.example.com/room/my_room?participant_label={{%PROLIFIC_PID%}}&STUDY_ID={{%STUDY_ID%}}&SESSION_ID={{%SESSION_ID%}}
 ```
 :::
+
+### 完了コード（Completion paths）
 
 実験の最終画面から Prolific の完了 URL へリダイレクトさせると、Prolific 側に**完了コード**が記録されます。
 完了コードの文字列は自動生成されますが、任意の文字列を自分で設定・書き換えることもできます。
@@ -86,7 +88,8 @@ https://exp.example.com/room/my_room?participant_label={{%PROLIFIC_PID%}}&study_
 
 ### 参加費と想定所要時間
 
-固定の参加費（基本報酬）は、ボーナスを含めずに Prolific の最低時給（{{< var prolific.min_hourly_usd >}} / {{< var prolific.min_hourly_gbp >}}、推奨時給 {{< var prolific.recommended_hourly_usd >}}）以上にする必要があります。
+固定の参加費（基本報酬）は、ボーナスを含めずに Prolific の最低時給（{{< var prolific.min_hourly_usd >}} / {{< var prolific.min_hourly_gbp >}}、公式ヘルプ上の推奨時給は {{< var prolific.recommended_hourly_usd >}}）以上にする必要があります。
+設定画面のスライダーでは {{< var prolific.recommended_hourly_usd >}} が `Baseline` として表示され、その右にある `Recommended`（下図では `$28.00`）は対象層内の競争的な募集レート目安であり必須ではありません。
 実際の時給は所要時間の中央値から算出され、最低時給を下回ると追加支払い（Adjustment）を求められます。
 
 ![想定所要時間・基本参加費の設定と手数料込み総額の内訳](images/reward-cost.png)

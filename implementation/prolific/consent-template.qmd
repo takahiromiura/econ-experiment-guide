@@ -15,6 +15,7 @@ Prolific の同意要件（[Getting consent](https://researcher-help.prolific.co
 | `[five]` years | 所属機関の倫理審査で定めた生データの保管年数 |
 | `[Japan’s Personal Information Protection Act]` | 準拠する個人情報保護法制（日本の大学ならそのまま利用可） |
 | `[$2.00]` | 固定の参加費（実験ツールの変数で埋め込んでも可） |
+| `[In addition, you may receive a bonus ...]` | 成果連動ボーナスの説明文（固定報酬のみの実験では削除） |
 | `[ or failing the comprehension test]` | 理解度テストを設けない実験では削除 |
 | `[researcher@example.ac.jp]` | 同意撤回・データ削除を受け付ける連絡先メールアドレス |
 
@@ -69,13 +70,13 @@ Prolific の同意要件（[Getting consent](https://researcher-help.prolific.co
 
 - You will receive a detailed explanation of the experiment before it begins.
 - If you do not agree with any aspect of the study, you are free to decline participation at any time.
-- If you complete the entire experiment, you will receive a participation fee (`[$2.00]`).
+- If you complete the entire experiment, you will receive a participation fee (`[$2.00]`). `[In addition, you may receive a bonus depending on the outcome of the experiment.]`
 - If you fail to complete the experiment for any reason that is attributable to you (such as voluntarily withdrawing`[ or failing the comprehension test]`), you will not receive any compensation.
 - If the interruption is caused by server or system issues on our side, we will compensate. Otherwise, we cannot guarantee compensation.
 
 #### Contact
 
-- `[Researcher Name]`, `[University Name]`: `[researcher@example.ac.jp]`
+- `[Researcher Name(s)]`, `[University Name(s)]`: `[researcher@example.ac.jp]`
 
 ---
 
@@ -131,13 +132,13 @@ If you understand and agree to the above terms, please click the **"I Consent"**
 
 - You will receive a detailed explanation of the experiment before it begins.
 - If you do not agree with any aspect of the study, you are free to decline participation at any time.
-- If you complete the entire experiment, you will receive a participation fee ([$2.00]).
+- If you complete the entire experiment, you will receive a participation fee ([$2.00]). [In addition, you may receive a bonus depending on the outcome of the experiment.]
 - If you fail to complete the experiment for any reason that is attributable to you (such as voluntarily withdrawing[ or failing the comprehension test]), you will not receive any compensation.
 - If the interruption is caused by server or system issues on our side, we will compensate. Otherwise, we cannot guarantee compensation.
 
 ## Contact
 
-- [Researcher Name], [University Name]: [researcher@example.ac.jp]
+- [Researcher Name(s)], [University Name(s)]: [researcher@example.ac.jp]
 
 If you understand and agree to the above terms, please click the **"I Consent"** button below to proceed.
 ```
