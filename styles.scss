@@ -363,17 +363,69 @@ a.landing-cta:hover {
   text-decoration: underline;
 }
 
-/* 表 */
+/* 表（内容に応じた自動列幅 + 狭い画面での可読性・横スクロール保護） */
+.table-responsive-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  container-type: inline-size;
+}
+
+.table-responsive-wrap:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 main.content table {
+  width: 100%;
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
   line-height: 1.65;
   font-size: 0.95rem;
 }
 
+main.content .table-responsive-wrap > table {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 main.content th,
 main.content td {
   padding: 0.65rem 0.85rem;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: auto-phrase;
+}
+
+main.content th {
+  white-space: nowrap;
+}
+
+/* 狭い画面（モバイル等）では 2 列表は自然な折り返し、3 列以上の表は横スクロールで潰れを防ぐ */
+@container (width < 560px) {
+  main.content .table-responsive-wrap > table:not(:has(thead th:nth-child(3))) col {
+    width: auto !important;
+  }
+
+  main.content .table-responsive-wrap > table:not(:has(thead th:nth-child(3))) th {
+    white-space: normal;
+  }
+
+  main.content .table-responsive-wrap > table:not(:has(thead th:nth-child(3))) th:first-child,
+  main.content .table-responsive-wrap > table:not(:has(thead th:nth-child(3))) td:first-child {
+    width: 32%;
+    min-width: 6.5rem;
+  }
+
+  main.content .table-responsive-wrap > table:has(thead th:nth-child(3)) {
+    min-width: 36rem;
+  }
+
+  main.content .table-responsive-wrap > table:has(thead th:nth-child(4)) {
+    min-width: 42rem;
+  }
 }
 
 /* サイドバー・目次（TOC） */

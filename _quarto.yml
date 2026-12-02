@@ -53,10 +53,12 @@ lang: ja
 bibliography: references.bib
 csl: chicago-author-date.csl
 # 引用を「Fehr and Schmidt (1999)」の形にするため、引用の処理だけ英語の表記で通す (_filters/cite-en.lua)
+# 表の列幅を各列の内容量から自動最適化し、狭い画面用スクロールラッパーを付ける (_filters/auto-table-widths.lua)
 citeproc: false
 filters:
   - quarto
   - _filters/cite-en.lua
+  - _filters/auto-table-widths.lua
 
 format:
   html:
@@ -66,5 +68,8 @@ format:
     toc: true
     toc-depth: 3
     smooth-scroll: true
+    # Markdown の区切り線比率から均等幅の <colgroup> が強制出力されるのを防ぎ、
+    # _filters/auto-table-widths.lua で内容に応じた列幅を自動算出する（個別表の tbl-colwidths 指定は引き続き有効）
+    tbl-colwidths: false
     grid:
       body-width: 820px
