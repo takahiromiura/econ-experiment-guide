@@ -65,6 +65,19 @@ Prolific では、居住国・年齢・学歴・過去の承認率などによ�
 - **基本参加費の最低基準**: ボーナスを含めずに最低時給（{{< var prolific.min_hourly_usd >}} / {{< var prolific.min_hourly_gbp >}}、推奨時給 {{< var prolific.recommended_hourly_usd >}}）以上に設定する必要があります。
 - **プラットフォーム手数料**: 学術・非営利アカウントの場合、報酬総額の **{{< var prolific.fee_academic >}}** です（たとえば基本参加費とボーナスの合計が `$300` なら、手数料 `$100` を加えた `$400` が必要になります）。
 
+### データ品質管理とボット・AI 対策
+
+Prolific では、登録時の本人確認、VPN や重複アカウントの検知、アカウント活動の継続監視、承認率の管理といった仕組みがプラットフォーム側で標準的に働いています（詳細は「[How Prolific guarantees data quality](https://www.prolific.com/resources/how-prolific-guarantees-data-quality)」を参照）。
+
+さらに Qualtrics・LimeSurvey・Pavlovia などの対応ツールでは、スクリプトを埋め込むことで次の 2 種類の **Authenticity Checks** を有効化できます（[What are authenticity checks?](https://researcher-help.prolific.com/en/articles/445144-what-are-authenticity-checks)）。
+oTree など非対応の実験ツールではこの自動連携は使えません。
+
+- **Bot チェック**: 全設問を対象に、自律型ボットや AI エージェントの操作パターンを検知。`Low` 判定の提出は、承認・却下の判断とは別にクレジット補償（[100% Human Guarantee](https://researcher-help.prolific.com/en/articles/624524-what-is-the-100-human-guarantee)）の対象。
+- **LLM チェック**: 自由記述設問を対象に、コピペやタブ切替など生成 AI を併用する操作パターンを検知（上記補償の対象外）。
+
+なお、いずれも回答文面ではなくブラウザ上の操作ログから目安のフラグ（`High` / `Mixed` / `Low`）を返す仕組みであり、承認や却下は研究者が回答内容を確認して判断します（[How to review your authenticity check results](https://researcher-help.prolific.com/en/articles/859735-how-to-review-your-authenticity-check-results)）。
+別端末での生成 AI 利用などブラウザ上に痕跡が残らないケースもあるため、承認率フィルターや理解度テストなどと組み合わせて対応するのが良いでしょう。
+
 ### Prolific 固有のルール
 
 - **完全前払い（デポジット）制**: 実験後の後払い請求書は発行できず、先に口座へ入金してから募集を公開します。日本の大学会計では、事前相談や立て替え精算などの対応が必要になりやすい仕組みです。
