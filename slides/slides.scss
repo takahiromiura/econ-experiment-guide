@@ -2,7 +2,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
 
-$font-family-sans-serif: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", Meiryo, sans-serif;
+$font-family-sans-serif: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", Meiryo, sans-serif;
 $font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
 $navy: #1A365D;
@@ -109,8 +109,8 @@ $code-color: $navy;
 body.on-title-slide .viewport-title-band,
 body.in-overview .viewport-title-band,
 html.print-pdf .viewport-title-band,
-body.on-title-slide .reveal .slide-number,
-body.on-title-slide .topic-progress-bar,
+html:not(.print-pdf) body.on-title-slide .reveal .slide-number,
+html:not(.print-pdf) body.on-title-slide .topic-progress-bar,
 body.in-overview .topic-progress-bar {
   display: none !important;
 }
@@ -128,7 +128,7 @@ body.in-overview .topic-progress-bar {
 }
 
 /* 通常表示では固定帯にタイトルを出し、スライド内の h2 は上部クリアランス確保用に透明保持 */
-body:not(.in-overview) .reveal:not(.overview) .slides section.slide.level2 > h2 {
+html:not(.print-pdf) body:not(.in-overview) .reveal:not(.overview) .slides section.slide.level2 > h2 {
   visibility: hidden;
   height: 76px;
   margin: 0 0 18px 0 !important;
@@ -141,9 +141,10 @@ body:not(.in-overview) .reveal:not(.overview) .slides section.slide.level2 > h2 
 body.in-overview .reveal .slides section.slide.level2 > h2,
 html.print-pdf .reveal .slides section.slide.level2 > h2 {
   visibility: visible;
+  box-sizing: border-box;
   height: auto;
-  margin: 0 -64px 24px -64px !important;
-  padding: 18px 64px !important;
+  margin: 0 -64px 18px -64px !important;
+  padding: 16px 64px !important;
   background-color: $navy !important;
   color: #FFFFFF !important;
   font-size: 1.32em;
@@ -522,4 +523,74 @@ html.print-pdf .reveal .slides section.slide.level2 > h2 {
 .reveal .slide-menu-button {
   bottom: 10px !important;
   left: 12px !important;
+}
+
+/* PDF 印刷専用スタイル */
+html.print-pdf .reveal .slides section.slide.level2 {
+  height: 720px !important;
+  padding: 0 64px 48px 64px !important;
+  overflow: hidden !important;
+}
+
+html.print-pdf body > .topic-progress-bar {
+  display: none !important;
+}
+
+html.print-pdf .reveal .slides .pdf-page .topic-progress-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: 1020px;
+  z-index: 25;
+}
+
+html.print-pdf .reveal .slides .pdf-page:has(#title-slide) .slide-number-pdf,
+html.print-pdf .reveal .slides .pdf-page:has(#title-slide) .topic-progress-bar {
+  display: none !important;
+}
+
+html.print-pdf .reveal .slides .pdf-page .slide-number-pdf {
+  top: auto !important;
+  left: auto !important;
+  right: 26px !important;
+  bottom: 13px !important;
+  font-family: $font-family-sans-serif !important;
+  font-size: 15px !important;
+  color: $text-muted !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* 左下メニュー内の PDF ダウンロード導線 */
+.slide-menu-pdf-link {
+  padding: 10px 14px;
+  border-bottom: 1px solid #444;
+}
+
+.slide-menu-pdf-link a {
+  display: block;
+  padding: 7px 10px;
+  border: 1px solid #64748B;
+  border-radius: 4px;
+  background-color: #1E293B;
+  color: #F8FAFC !important;
+  font-family: $font-family-sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+}
+
+.slide-menu-pdf-link a:hover {
+  background-color: $navy;
+  border-color: #94A3B8;
+  color: #FFFFFF !important;
 }

@@ -27,6 +27,15 @@ jobs:
 
       - run: quarto render
 
+      # スライドの PDF 版を自動生成して _site/slides/ に配置する
+      - name: Install Japanese fonts for slide PDF export
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+
+      - name: Export Reveal.js slides to PDF
+        run: python3 scripts/export-slides-pdf.py
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site

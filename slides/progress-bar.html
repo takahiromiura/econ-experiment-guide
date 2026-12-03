@@ -28,22 +28,55 @@ document.addEventListener("DOMContentLoaded", function () {
     if (t && !topics.includes(t)) topics.push(t);
   });
 
-  let bar = null;
-  if (topics.length > 0) {
-    bar = document.createElement("div");
-    bar.className = "topic-progress-bar";
-    bar.setAttribute("aria-hidden", "true");
-    topics.forEach(function (t) {
+  function createTopicBar(activeTopic) {
+    const el = document.createElement("div");
+    el.className = "topic-progress-bar";
+    el.setAttribute("aria-hidden", "true");
+    const activeIdx = activeTopic ? topics.indexOf(activeTopic) : -1;
+    topics.forEach(function (t, idx) {
       const pill = document.createElement("div");
       pill.className = "topic-pill";
       pill.dataset.topic = t;
       pill.textContent = t;
-      bar.appendChild(pill);
+      if (activeIdx >= 0) {
+        if (idx === activeIdx) pill.classList.add("active");
+        else if (idx < activeIdx) pill.classList.add("done");
+      }
+      el.appendChild(pill);
     });
+    return el;
+  }
+
+  let bar = null;
+  if (topics.length > 0) {
+    bar = createTopicBar(null);
     document.body.appendChild(bar);
   }
 
+  function decoratePdfPages() {
+    const pages = Array.from(document.querySelectorAll(".reveal .slides .pdf-page"));
+    if (pages.length === 0) return;
+    const total = pages.length;
+    pages.forEach(function (page, idx) {
+      const sec = page.querySelector("section");
+      const numEl = page.querySelector(".slide-number-pdf");
+      if (!sec || sec.id === "title-slide") {
+        if (numEl) numEl.style.display = "none";
+        return;
+      }
+      if (numEl) numEl.textContent = (idx + 1) + "/" + total;
+      const topic = sec.getAttribute("data-topic");
+      if (topic && topics.length > 0 && !page.querySelector(".topic-progress-bar")) {
+        page.appendChild(createTopicBar(topic));
+      }
+    });
+  }
+
   function updateChrome(slide) {
+    if (document.documentElement.classList.contains("print-pdf")) {
+      document.body.classList.remove("on-title-slide", "in-overview");
+      return;
+    }
     const isTitle = !slide || slide.id === "title-slide";
     document.body.classList.toggle("on-title-slide", isTitle);
     const isOverview = typeof window.Reveal !== "undefined" && window.Reveal.isOverview();
@@ -71,8 +104,57 @@ document.addEventListener("DOMContentLoaded", function () {
     window.Reveal.on("slidechanged", function (ev) { updateChrome(ev.currentSlide); });
     window.Reveal.on("overviewshown", function () { updateChrome(window.Reveal.getCurrentSlide()); });
     window.Reveal.on("overviewhidden", function () { updateChrome(window.Reveal.getCurrentSlide()); });
+    window.Reveal.on("pdf-ready", decoratePdfPages);
+    window.Reveal.on("ready", injectMenuPdfLink);
+    decoratePdfPages();
+    injectMenuPdfLink();
     updateChrome(window.Reveal.getCurrentSlide());
   }
   hookReveal();
+
+  // 3. Inject direct PDF download link into Reveal.js slide menu
+  function injectMenuPdfLink() {
+    if (document.documentElement.classList.contains("print-pdf")) return true;
+    const menu = document.querySelector(".slide-menu");
+    if (!menu) return false;
+
+    const pdfPath = window.location.pathname.replace(/\.html?$/i, ".pdf");
+    if (!/\.pdf$/i.test(pdfPath)) return true;
+    const pdfFilename = pdfPath.split("/").pop();
+
+    ["Slides", "Custom0"].forEach(function (panelName) {
+      const panel = menu.querySelector('div.slide-menu-panel[data-panel="' + panelName + '"]');
+      if (!panel || panel.querySelector(".slide-menu-pdf-link")) return;
+      const items = panel.querySelector("ul.slide-menu-items");
+      if (!items) return;
+
+      const wrap = document.createElement("div");
+      wrap.className = "slide-menu-pdf-link";
+      const a = document.createElement("a");
+      a.href = pdfFilename;
+      a.setAttribute("download", pdfFilename);
+      a.textContent = "PDF をダウンロード";
+      wrap.appendChild(a);
+      items.parentNode.insertBefore(wrap, items);
+    });
+    const slidesReady = Boolean(menu.querySelector('div.slide-menu-panel[data-panel="Slides"] .slide-menu-pdf-link'));
+    const customPanel = menu.querySelector('div.slide-menu-panel[data-panel="Custom0"]');
+    const customReady = !customPanel || Boolean(customPanel.querySelector(".slide-menu-pdf-link"));
+    return slidesReady && customReady;
+  }
+
+  function setupMenuPdfLink() {
+    if (injectMenuPdfLink()) return;
+    const revealEl = document.querySelector(".reveal");
+    const container = revealEl ? revealEl.parentElement : null;
+    if (!container) return;
+    const observer = new MutationObserver(function () {
+      if (injectMenuPdfLink()) observer.disconnect();
+    });
+    observer.observe(container, { childList: true, subtree: true });
+  }
+
+  document.addEventListener("menu-ready", setupMenuPdfLink);
+  setupMenuPdfLink();
 });
 </script>
